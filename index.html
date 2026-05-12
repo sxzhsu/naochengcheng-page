@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>脑成成 · 独立创作者 / AI 工程化</title>
+  <meta name="description" content="8+ 年技术背景的独立创作者。用工程化思维，把 AI 时代的内容生产做成日用品。" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #0a0a0f;
+      --bg-elevated: rgba(255, 255, 255, 0.03);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --text-primary: #ededed;
+      --text-secondary: #9ca3af;
+      --text-muted: #6b7280;
+      --accent-indigo: #6366f1;
+      --accent-purple: #a855f7;
+      --accent-sky: #38bdf8;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', 'PingFang SC', 'Hiragino Sans GB', system-ui, sans-serif;
+      background: var(--bg-base);
+      color: var(--text-primary);
+      margin: 0;
+      overflow-x: hidden;
+      line-height: 1.65;
+    }
+
+    /* Animated gradient background */
+    .gradient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(99, 102, 241, 0.15), transparent),
+        radial-gradient(ellipse 60% 50% at 80% 50%, rgba(168, 85, 247, 0.1), transparent),
+        radial-gradient(ellipse 60% 50% at 20% 80%, rgba(56, 189, 248, 0.08), transparent),
+        var(--bg-base);
+    }
+
+    .gradient-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+      background-size: 50px 50px;
+      mask-image: radial-gradient(ellipse 100% 50% at 50% 0%, black, transparent 70%);
+    }
+
+    /* Hero */
+    .hero-title {
+      font-family: 'Space Grotesk', 'PingFang SC', sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      background: linear-gradient(135deg, #ededed 0%, #a855f7 50%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: gradient-shift 8s ease infinite;
+      background-size: 200% 200%;
+    }
+
+    @keyframes gradient-shift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    /* Glassmorphism cards */
+    .glass-card {
+      background: var(--bg-elevated);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .glass-card:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(168, 85, 247, 0.3);
+      transform: translateY(-2px);
+      box-shadow: 0 20px 40px -20px rgba(168, 85, 247, 0.2);
+    }
+
+    /* Skill pills */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 14px;
+      margin: 4px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 9999px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      font-family: 'JetBrains Mono', monospace;
+      transition: all 0.2s ease;
+    }
+
+    .pill:hover {
+      background: rgba(168, 85, 247, 0.1);
+      border-color: rgba(168, 85, 247, 0.4);
+      color: #ededed;
+      transform: scale(1.05);
+    }
+
+    /* Manifesto numbers */
+    .manifesto-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 64px;
+      background: linear-gradient(135deg, #6366f1, #a855f7);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      line-height: 1;
+      letter-spacing: -0.05em;
+    }
+
+    /* Section reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Section labels */
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      background: rgba(168, 85, 247, 0.1);
+      border: 1px solid rgba(168, 85, 247, 0.2);
+      border-radius: 9999px;
+      font-size: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--accent-purple);
+      margin-bottom: 16px;
+    }
+
+    .section-label::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-purple);
+      box-shadow: 0 0 12px var(--accent-purple);
+    }
+
+    /* Project cards arrow */
+    .arrow-icon {
+      transition: transform 0.3s ease;
+    }
+
+    .glass-card:hover .arrow-icon {
+      transform: translateX(4px);
+    }
+
+    /* Nav */
+    .nav-link {
+      color: var(--text-secondary);
+      font-size: 14px;
+      transition: color 0.2s ease;
+      position: relative;
+    }
+
+    .nav-link:hover {
+      color: var(--text-primary);
+    }
+
+    /* Cursor blink */
+    .cursor {
+      display: inline-block;
+      width: 3px;
+      height: 1em;
+      background: var(--accent-sky);
+      margin-left: 4px;
+      vertical-align: middle;
+      animation: blink 1s step-end infinite;
+    }
+
+    @keyframes blink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+
+    /* Mono accent */
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(168, 85, 247, 0.3);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(168, 85, 247, 0.5);
+    }
+  </style>
+</head>
+<body>
+  <div class="gradient-bg"></div>
+
+  <!-- Nav -->
+  <nav class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-black/20 border-b border-white/5">
+    <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="text-lg">🧠</span>
+        <span class="font-semibold text-sm tracking-tight">脑成成</span>
+        <span class="mono text-xs text-gray-500 ml-2">v2026</span>
+      </div>
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#about" class="nav-link">关于</a>
+        <a href="#skills" class="nav-link">技能栈</a>
+        <a href="#projects" class="nav-link">在做什么</a>
+        <a href="#manifesto" class="nav-link">主张</a>
+        <a href="#contact" class="nav-link">联系</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="min-h-screen flex flex-col justify-center items-center px-6 relative pt-20">
+    <div class="max-w-4xl mx-auto text-center">
+      <div class="section-label mx-auto reveal">
+        <span class="mono">独立创作者 · 探索中</span>
+      </div>
+      <h1 class="hero-title text-5xl md:text-7xl lg:text-8xl mb-6 reveal" style="transition-delay: 0.1s">
+        用工程化思维<br/>把 AI 内容生产<br/>做成日用品
+      </h1>
+      <p class="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto mb-10 reveal" style="transition-delay: 0.2s">
+        8+ 年技术背景 · 离开大厂状态 · 单兵作战
+        <br/>
+        <span class="mono text-sm text-gray-500">Python / 全栈 / 自动化 / AI Agent</span>
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center reveal" style="transition-delay: 0.3s">
+        <a href="#projects" class="px-6 py-3 bg-gradient-to-r from-indigo-500 to-purple-500 text-white rounded-full font-medium hover:shadow-lg hover:shadow-purple-500/30 transition-all">
+          看看在做什么 →
+        </a>
+        <a href="#contact" class="px-6 py-3 border border-white/10 rounded-full font-medium hover:bg-white/5 transition-all">
+          想聊聊
+        </a>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-10 left-1/2 -translate-x-1/2 text-gray-500 text-xs mono animate-bounce">
+      ↓ scroll
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="py-32 px-6">
+    <div class="max-w-4xl mx-auto reveal">
+      <div class="section-label">
+        <span class="mono">about.md</span>
+      </div>
+      <h2 class="text-4xl md:text-5xl font-bold mb-8" style="font-family: 'Space Grotesk', sans-serif; letter-spacing: -0.02em">
+        我是怎样的人
+      </h2>
+      <div class="grid md:grid-cols-2 gap-8 text-lg text-gray-300 leading-relaxed">
+        <div>
+          <p class="mb-4">
+            一个工作 8+ 年的技术人，去年离开大厂，开始做独立创作者。
+          </p>
+          <p class="mb-4">
+            背景是 Python / 全栈 / 自动化，习惯用工程化思维解决问题——做内容也是这样：不靠灵感，靠流程和工具链。
+          </p>
+        </div>
+        <div>
+          <p class="mb-4">
+            目前在探索"AI + 内容生产"的工程化路径。手里有几个并行项目，在找最适合 All-in 的那一个。
+          </p>
+          <p class="text-gray-400 italic">
+            "我更像一个做内容的产品工程师，不是做内容的艺术家。"
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" class="py-32 px-6">
+    <div class="max-w-4xl mx-auto reveal">
+      <div class="section-label">
+        <span class="mono">stack.json</span>
+      </div>
+      <h2 class="text-4xl md:text-5xl font-bold mb-12" style="font-family: 'Space Grotesk', sans-serif; letter-spacing: -0.02em">
+        技能栈
+      </h2>
+      <div class="space-y-8">
+        <div>
+          <h3 class="text-sm uppercase tracking-wider text-gray-500 mb-3 mono">// 后端 & 全栈</h3>
+          <div>
+            <span class="pill">Python (8+ years)</span>
+            <span class="pill">TypeScript</span>
+            <span class="pill">Node.js</span>
+            <span class="pill">Shell</span>
+            <span class="pill">FastAPI</span>
+            <span class="pill">Next.js</span>
+          </div>
+        </div>
+        <div>
+          <h3 class="text-sm uppercase tracking-wider text-gray-500 mb-3 mono">// AI 工程化</h3>
+          <div>
+            <span class="pill">Claude Skills</span>
+            <span class="pill">Coze</span>
+            <span class="pill">RAG</span>
+            <span class="pill">Prompt Engineering</span>
+            <span class="pill">AI Agent</span>
+            <span class="pill">MCP</span>
+            <span class="pill">Function Calling</span>
+          </div>
+        </div>
+        <div>
+          <h3 class="text-sm uppercase tracking-wider text-gray-500 mb-3 mono">// 内容生产管线</h3>
+          <div>
+            <span class="pill">剧本自动生成</span>
+            <span class="pill">AI 出图</span>
+            <span class="pill">多 TTS</span>
+            <span class="pill">AI 视频生成</span>
+            <span class="pill">即梦 CLI</span>
+            <span class="pill">批量剪辑</span>
+          </div>
+        </div>
+        <div>
+          <h3 class="text-sm uppercase tracking-wider text-gray-500 mb-3 mono">// 知识管理</h3>
+          <div>
+            <span class="pill">Obsidian</span>
+            <span class="pill">原子卡片库</span>
+            <span class="pill">AI 可读知识库</span>
+            <span class="pill">MEMORY.md 模式</span>
+          </div>
+        </div>
+        <div>
+          <h3 class="text-sm uppercase tracking-wider text-gray-500 mb-3 mono">// 基础设施</h3>
+          <div>
+            <span class="pill">Docker</span>
+            <span class="pill">Systemd</span>
+            <span class="pill">自建服务器</span>
+            <span class="pill">CI/CD</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="py-32 px-6">
+    <div class="max-w-5xl mx-auto reveal">
+      <div class="section-label">
+        <span class="mono">in-progress/</span>
+      </div>
+      <h2 class="text-4xl md:text-5xl font-bold mb-4" style="font-family: 'Space Grotesk', sans-serif; letter-spacing: -0.02em">
+        在做什么
+      </h2>
+      <p class="text-gray-400 mb-12">几个并行的方向，正在收敛到 1-2 个 All-in 选项</p>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="glass-card p-8">
+          <div class="flex items-start justify-between mb-4">
+            <span class="mono text-xs text-purple-400">01 / 主线</span>
+            <span class="arrow-icon text-purple-400">→</span>
+          </div>
+          <h3 class="text-xl font-semibold mb-3">内容工厂方向</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">
+            把内容生产从手工改造成工厂——剧本→素材→剪辑全链路自动化，目标是规模化生产 + 多账号矩阵。
+          </p>
+          <div class="mt-4 pt-4 border-t border-white/5">
+            <span class="mono text-xs text-gray-500">Status: scaling</span>
+          </div>
+        </div>
+
+        <div class="glass-card p-8">
+          <div class="flex items-start justify-between mb-4">
+            <span class="mono text-xs text-purple-400">02 / 副线</span>
+            <span class="arrow-icon text-purple-400">→</span>
+          </div>
+          <h3 class="text-xl font-semibold mb-3">工具产品方向</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">
+            把工程能力封装成 SaaS / 工具产品，卖给特定行业用户。一般创作者搭不起来的复杂工具链 = 真实护城河。
+          </p>
+          <div class="mt-4 pt-4 border-t border-white/5">
+            <span class="mono text-xs text-gray-500">Status: validating</span>
+          </div>
+        </div>
+
+        <div class="glass-card p-8">
+          <div class="flex items-start justify-between mb-4">
+            <span class="mono text-xs text-purple-400">03 / 探索</span>
+            <span class="arrow-icon text-purple-400">→</span>
+          </div>
+          <h3 class="text-xl font-semibold mb-3">海外市场方向</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">
+            英语市场的内容矩阵化运营，对标某细分赛道做多账号运营。中文做不动的天花板，英语市场往往还有空间。
+          </p>
+          <div class="mt-4 pt-4 border-t border-white/5">
+            <span class="mono text-xs text-gray-500">Status: experimenting</span>
+          </div>
+        </div>
+
+        <div class="glass-card p-8">
+          <div class="flex items-start justify-between mb-4">
+            <span class="mono text-xs text-purple-400">04 / 沉淀</span>
+            <span class="arrow-icon text-purple-400">→</span>
+          </div>
+          <h3 class="text-xl font-semibold mb-3">知识沉淀方向</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">
+            把多年的工程经验和 AI 实战洞察沉淀成可复利的知识库 / 课程资产。知识库不是给自己看的，是给 AI 当上下文喂的。
+          </p>
+          <div class="mt-4 pt-4 border-t border-white/5">
+            <span class="mono text-xs text-gray-500">Status: building</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Manifesto -->
+  <section id="manifesto" class="py-32 px-6">
+    <div class="max-w-4xl mx-auto reveal">
+      <div class="section-label">
+        <span class="mono">manifesto.md</span>
+      </div>
+      <h2 class="text-4xl md:text-5xl font-bold mb-16" style="font-family: 'Space Grotesk', sans-serif; letter-spacing: -0.02em">
+        我的主张
+      </h2>
+      <div class="space-y-16">
+        <div class="flex gap-8 items-start">
+          <span class="manifesto-num shrink-0">01</span>
+          <div class="pt-2">
+            <h3 class="text-2xl font-semibold mb-2">AI 输出的上限 = 输入质量 × 挑战深度</h3>
+            <p class="text-gray-400 leading-relaxed">
+              不给背景文档 → AI 只能给鸡汤；不重申约束 → 方案优先级跑偏；不反抗追问 → 隐含假设永远暴露不出来。
+            </p>
+          </div>
+        </div>
+        <div class="flex gap-8 items-start">
+          <span class="manifesto-num shrink-0">02</span>
+          <div class="pt-2">
+            <h3 class="text-2xl font-semibold mb-2">工具会迭代，提问能力可以复利 10 年</h3>
+            <p class="text-gray-400 leading-relaxed">
+              AI 工具迭代周期是按月算的，对话能力是技能，可以复利。与其追新工具，不如把"提问 + 重申 + 追问"练到肌肉记忆。
+            </p>
+          </div>
+        </div>
+        <div class="flex gap-8 items-start">
+          <span class="manifesto-num shrink-0">03</span>
+          <div class="pt-2">
+            <h3 class="text-2xl font-semibold mb-2">知识库是给 AI 当上下文喂的</h3>
+            <p class="text-gray-400 leading-relaxed">
+              知识库的价值从"给自己将来翻阅"转移到"给 AI 当上下文"。原子化、关键词丰富、卡片之间双向引用——AI 可读才是关键。
+            </p>
+          </div>
+        </div>
+        <div class="flex gap-8 items-start">
+          <span class="manifesto-num shrink-0">04</span>
+          <div class="pt-2">
+            <h3 class="text-2xl font-semibold mb-2">用工程化做内容，把奢侈品变成日用品</h3>
+            <p class="text-gray-400 leading-relaxed">
+              一个人 + 一行命令就能做出电影级短视频。CLI 把"个人创作者"和"专业团队"的产能差距压缩到接近零——只要你愿意写代码。
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="py-32 px-6">
+    <div class="max-w-3xl mx-auto text-center reveal">
+      <div class="section-label mx-auto">
+        <span class="mono">contact.txt</span>
+      </div>
+      <h2 class="text-4xl md:text-5xl font-bold mb-6" style="font-family: 'Space Grotesk', sans-serif; letter-spacing: -0.02em">
+        想聊聊？<span class="cursor"></span>
+      </h2>
+      <p class="text-gray-400 text-lg mb-12 max-w-xl mx-auto">
+        不接：流量买卖、付费推广、信息差倒卖
+        <br/>
+        欢迎：技术人 / 同行 / 想用 AI 做点真东西的人
+      </p>
+      <div class="grid md:grid-cols-3 gap-4">
+        <a href="#" class="glass-card p-6 text-left">
+          <div class="text-purple-400 text-2xl mb-2">📮</div>
+          <h3 class="font-semibold mb-1">公众号</h3>
+          <p class="text-gray-400 text-sm mono">脑成成 null</p>
+        </a>
+        <a href="#" class="glass-card p-6 text-left">
+          <div class="text-purple-400 text-2xl mb-2">💬</div>
+          <h3 class="font-semibold mb-1">合作交流</h3>
+          <p class="text-gray-400 text-sm">公众号后台留言</p>
+        </a>
+        <a href="#" class="glass-card p-6 text-left">
+          <div class="text-purple-400 text-2xl mb-2">⚡</div>
+          <h3 class="font-semibold mb-1">同行 / 搭子</h3>
+          <p class="text-gray-400 text-sm">关注 + 留言"对话搭子"</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-12 px-6 border-t border-white/5">
+    <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="text-gray-500 text-sm mono">
+        © 2026 脑成成 · Built with HTML + AI · 用工程化做一切
+      </div>
+      <div class="flex items-center gap-4 text-xs text-gray-600 mono">
+        <span>v2026.05</span>
+        <span>·</span>
+        <span>updated daily</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Reveal on scroll
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    // Trigger hero animations on load
+    window.addEventListener('load', () => {
+      document.querySelectorAll('section:first-of-type .reveal').forEach((el) => {
+        el.classList.add('visible');
+      });
+    });
+  </script>
+</body>
+</html>
